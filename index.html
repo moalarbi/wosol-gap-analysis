@@ -1,0 +1,635 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr" data-lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1.0"/>
+<title>WOSOL Concierge · Gap Analysis Report</title>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@300;400;500;600;700&family=Poppins:wght@200;300;400;500;600&display=swap" rel="stylesheet"/>
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --n:#080810;--n2:#0f1520;--n3:#16304E;
+  --gold:#C8A45D;--gold2:#D4B570;--gold3:rgba(200,164,93,.12);--gold4:rgba(200,164,93,.06);
+  --ivory:#F2EDE3;--sand:#D1C7BA;--muted:#8A8278;--dim:#4A4640;
+  --add:rgba(100,200,120,.1);--add-t:#7DCB95;--add-b:rgba(100,200,120,.22);
+  --miss:rgba(220,100,80,.09);--miss-t:#E07B6A;--miss-b:rgba(220,100,80,.2);
+  --warn:rgba(232,192,96,.09);--warn-t:#E8C060;--warn-b:rgba(232,192,96,.25);
+  --line:rgba(200,164,93,.13);--line2:rgba(255,255,255,.05);
+  --r:10px;
+}
+html{font-size:16px;scroll-behavior:smooth}
+body{font-family:'Poppins',sans-serif;background:var(--n);color:var(--ivory);line-height:1.7;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+[data-lang="ar"]{direction:rtl}
+[data-lang="ar"] body,[data-lang="ar"] p,[data-lang="ar"] li,[data-lang="ar"] td,[data-lang="ar"] th{font-family:'IBM Plex Sans Arabic',sans-serif}
+::selection{background:rgba(200,164,93,.2)}
+::-webkit-scrollbar{width:3px}::-webkit-scrollbar-track{background:var(--n)}::-webkit-scrollbar-thumb{background:rgba(200,164,93,.28)}
+
+/* LANG VISIBILITY */
+.e{display:block}.a{display:none}
+.ei{display:inline}.ai{display:none}
+[data-lang="ar"] .e{display:none}[data-lang="ar"] .a{display:block}
+[data-lang="ar"] .ei{display:none}[data-lang="ar"] .ai{display:inline}
+
+/* ── NAV ── */
+.nav{position:sticky;top:0;z-index:100;background:rgba(8,8,16,.97);backdrop-filter:blur(24px);border-bottom:1px solid var(--line);padding:0 40px;height:62px;display:flex;align-items:center;justify-content:space-between;gap:16px}
+.logo{display:flex;flex-direction:column;gap:2px;text-decoration:none}
+.lw{font-family:'Poppins',sans-serif;font-size:14px;font-weight:500;letter-spacing:.2em;color:var(--gold)}
+.ls{font-family:'Poppins',sans-serif;font-size:7px;letter-spacing:.28em;text-transform:uppercase;color:var(--dim)}
+.nav-links{display:flex;gap:4px;align-items:center}
+.nl{font-size:12px;font-weight:400;color:rgba(242,237,227,.35);padding:7px 14px;border-radius:999px;cursor:pointer;transition:all .2s;white-space:nowrap;border:none;background:none}
+.nl:hover{color:var(--sand);background:var(--gold4)}
+.nav-r{display:flex;align-items:center;gap:10px;flex-shrink:0}
+.lang-btn{font-family:'Poppins',sans-serif;font-size:11px;font-weight:600;letter-spacing:.1em;color:var(--gold);border:1px solid var(--line);padding:7px 18px;border-radius:999px;cursor:pointer;background:none;transition:all .2s}
+.lang-btn:hover{background:var(--gold3)}
+
+/* ── HERO ── */
+.hero{min-height:88vh;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:80px 24px;position:relative;overflow:hidden}
+.hero-geo{position:absolute;inset:0;pointer-events:none;opacity:.07}
+.hero-geo svg{width:100%;height:100%}
+.hi{position:relative;z-index:1;max-width:820px}
+.badge{display:inline-flex;align-items:center;gap:8px;font-family:'Poppins',sans-serif;font-size:9px;letter-spacing:.28em;text-transform:uppercase;color:var(--gold);border:1px solid var(--line);padding:7px 20px;border-radius:999px;background:var(--gold4);margin-bottom:32px}
+.badge::before{content:'◆';font-size:6px}
+.ht{font-family:'Poppins',sans-serif;font-size:clamp(26px,4vw,48px);font-weight:200;color:var(--ivory);line-height:1.15;letter-spacing:-.02em;margin-bottom:12px}
+.ht strong{font-weight:600;color:var(--gold)}
+.ht-ar{font-family:'IBM Plex Sans Arabic',sans-serif;font-size:clamp(24px,3.8vw,44px);font-weight:700;color:var(--ivory);line-height:1.25;letter-spacing:0;margin-bottom:12px}
+.hen{font-size:13px;color:var(--muted);letter-spacing:.08em;margin-bottom:28px;display:block}
+.hdv{width:44px;height:1px;background:var(--gold);margin:0 auto 26px;opacity:.38}
+.hs{font-size:14.5px;color:var(--muted);line-height:1.85;max-width:600px;margin:0 auto}
+.stats{display:flex;justify-content:center;gap:0;flex-wrap:wrap;margin-top:48px;border:1px solid var(--line);border-radius:var(--r);overflow:hidden}
+.stat{padding:20px 30px;text-align:center;border-left:1px solid var(--line);transition:background .2s;cursor:default}
+[data-lang="ar"] .stat{border-left:none;border-right:1px solid var(--line)}
+[data-lang="ar"] .stat:last-child{border-right:none}
+.stat:last-child{border-left:none}
+.stat:hover{background:var(--gold4)}
+.stat-n{font-family:'Poppins',sans-serif;font-size:28px;font-weight:200;display:block;line-height:1}
+.stat-l{font-size:11px;color:var(--dim);letter-spacing:.04em;margin-top:5px;line-height:1.4}
+.sn-a{color:var(--add-t)}.sn-m{color:var(--miss-t)}.sn-w{color:var(--warn-t)}.sn-c{color:var(--gold)}
+
+/* ── LAYOUT ── */
+.section{padding:76px 24px}
+.section-alt{background:var(--n2)}
+.wrap{max-width:1140px;margin:0 auto}
+.sec-lbl{font-family:'Poppins',sans-serif;font-size:9px;letter-spacing:.3em;text-transform:uppercase;color:var(--gold);opacity:.7;display:block;margin-bottom:10px}
+.sec-title{font-family:'Poppins',sans-serif;font-size:clamp(20px,2.8vw,30px);font-weight:300;color:var(--ivory);margin-bottom:8px;letter-spacing:-.01em}
+.sec-title-ar{font-family:'IBM Plex Sans Arabic',sans-serif;font-size:clamp(20px,2.8vw,28px);font-weight:700;color:var(--ivory);margin-bottom:8px;letter-spacing:0}
+.sec-sub{font-size:13.5px;color:var(--muted);line-height:1.8;margin-bottom:32px;max-width:640px}
+.gdiv{width:36px;height:1px;background:var(--gold);margin-bottom:28px;opacity:.32}
+
+/* ── LEGEND ── */
+.legend{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:28px}
+.leg{display:flex;align-items:center;gap:7px;font-size:11.5px;color:var(--muted);background:rgba(255,255,255,.03);border:1px solid var(--line2);padding:5px 14px;border-radius:999px;font-family:'Poppins',sans-serif}
+.leg-dot{width:7px;height:7px;border-radius:50%;flex-shrink:0}
+
+/* ── TABLE ── */
+.tbl-wrap{overflow-x:auto}
+.diff-tbl{width:100%;border-collapse:separate;border-spacing:0 7px;min-width:700px}
+.diff-tbl thead tr{background:rgba(200,164,93,.07)}
+.diff-tbl thead th{padding:12px 18px;text-align:left;font-family:'Poppins',sans-serif;font-size:9.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--gold);font-weight:500;border-bottom:1px solid var(--line)}
+[data-lang="ar"] .diff-tbl thead th{text-align:right}
+.diff-tbl thead th:first-child{border-radius:var(--r) 0 0 var(--r)}
+.diff-tbl thead th:last-child{border-radius:0 var(--r) var(--r) 0}
+[data-lang="ar"] .diff-tbl thead th:first-child{border-radius:0 var(--r) var(--r) 0}
+[data-lang="ar"] .diff-tbl thead th:last-child{border-radius:var(--r) 0 0 var(--r)}
+.dr td{padding:14px 18px;font-size:13px;vertical-align:middle}
+.dr td:first-child{border-radius:var(--r) 0 0 var(--r)}
+.dr td:last-child{border-radius:0 var(--r) var(--r) 0}
+[data-lang="ar"] .dr td:first-child{border-radius:0 var(--r) var(--r) 0}
+[data-lang="ar"] .dr td:last-child{border-radius:var(--r) 0 0 var(--r)}
+.dr-a{background:var(--add)}.dr-m{background:var(--miss)}.dr-c{background:var(--warn)}
+.cf{font-size:13.5px;font-weight:600;color:var(--ivory)}
+.cv{font-size:12.5px;color:rgba(242,237,227,.65);line-height:1.65}
+.cn{font-size:12px;color:rgba(242,237,227,.55);line-height:1.65}
+.tag{display:inline-flex;align-items:center;font-family:'Poppins',sans-serif;font-size:8.5px;letter-spacing:.1em;text-transform:uppercase;padding:3px 11px;border-radius:999px;margin-top:5px;white-space:nowrap}
+.ta{background:var(--add);color:var(--add-t);border:1px solid var(--add-b)}
+.tm{background:var(--miss);color:var(--miss-t);border:1px solid var(--miss-b)}
+.tc{background:var(--warn);color:var(--warn-t);border:1px solid var(--warn-b)}
+.tbadges{display:flex;gap:5px;flex-wrap:wrap;margin-top:7px}
+.tp{font-family:'Poppins',sans-serif;font-size:8px;letter-spacing:.1em;text-transform:uppercase;padding:2px 9px;border-radius:999px}
+.tp-p{background:rgba(22,48,78,.4);color:var(--sand);border:1px solid rgba(22,48,78,.6)}
+.tp-b{background:rgba(100,140,210,.1);color:#A8C4E0;border:1px solid rgba(100,140,210,.2)}
+.tp-i{background:rgba(200,164,93,.1);color:var(--gold);border:1px solid rgba(200,164,93,.25)}
+.tp-a{background:rgba(255,255,255,.05);color:var(--muted);border:1px solid var(--line2)}
+
+/* ── CONFLICT CARDS ── */
+.cfl-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(310px,1fr));gap:16px}
+.cfl-card{background:var(--warn);border:1px solid var(--warn-b);border-radius:var(--r);padding:28px 24px;position:relative;overflow:hidden;transition:border-color .25s}
+.cfl-card:hover{border-color:rgba(232,192,96,.45)}
+.cfl-card::before{content:'';position:absolute;top:0;left:0;right:0;height:2px;background:linear-gradient(90deg,transparent,rgba(232,192,96,.6),transparent)}
+.cfl-num{font-family:'Poppins',sans-serif;font-size:32px;font-weight:200;color:rgba(232,192,96,.18);display:block;margin-bottom:8px;line-height:1}
+.cfl-title{font-size:14px;font-weight:600;color:var(--ivory);margin-bottom:14px}
+.cfl-title-ar{font-family:'IBM Plex Sans Arabic',sans-serif;font-size:14px;font-weight:700;color:var(--ivory);margin-bottom:14px}
+.cfl-row{margin-bottom:12px}
+.cfl-lbl{font-family:'Poppins',sans-serif;font-size:8.5px;letter-spacing:.14em;text-transform:uppercase;color:rgba(232,192,96,.55);display:block;margin-bottom:3px}
+.cfl-val{font-size:12.5px;color:var(--muted);line-height:1.72}
+.cfl-act{display:inline-block;margin-top:14px;font-family:'Poppins',sans-serif;font-size:9px;letter-spacing:.12em;text-transform:uppercase;color:var(--warn-t);border:1px solid var(--warn-b);padding:5px 14px;border-radius:999px}
+.ok-badge{color:var(--add-t);border-color:var(--add-b);background:var(--add)}
+
+/* ── SUMMARY ── */
+.sum-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:28px}
+.sum-card{border-radius:var(--r);padding:28px 24px;border:1px solid}
+.sc-a{background:var(--add);border-color:var(--add-b)}
+.sc-m{background:var(--miss);border-color:var(--miss-b)}
+.sc-head{font-size:13px;font-weight:600;margin-bottom:16px;display:flex;align-items:center;gap:10px}
+.sc-n{font-family:'Poppins',sans-serif;font-size:32px;font-weight:200}
+.sc-list{list-style:none;display:flex;flex-direction:column;gap:8px}
+.sc-list li{font-size:12.5px;color:var(--muted);padding-left:14px;position:relative;line-height:1.65}
+[data-lang="ar"] .sc-list li{padding-left:0;padding-right:14px}
+.sc-list li::before{content:'·';position:absolute;left:0;font-size:18px;top:-3px;line-height:1}
+[data-lang="ar"] .sc-list li::before{left:auto;right:0}
+.la li::before{color:var(--add-t)}
+.lm li::before{color:var(--miss-t)}
+
+/* ── ACTIONS ── */
+.actions-box{background:var(--n2);border:1px solid var(--line);border-radius:12px;padding:44px;max-width:860px;margin:0 auto;position:relative}
+.actions-box::before{content:'';position:absolute;top:0;left:0;right:0;height:2px;background:linear-gradient(90deg,transparent,var(--gold),transparent);opacity:.35}
+.act-title{font-family:'Poppins',sans-serif;font-size:20px;font-weight:300;color:var(--ivory);margin-bottom:24px}
+.act-title-ar{font-family:'IBM Plex Sans Arabic',sans-serif;font-size:20px;font-weight:600;color:var(--ivory);margin-bottom:24px}
+.act-list{display:flex;flex-direction:column;gap:10px}
+.act-item{display:flex;align-items:flex-start;gap:14px;padding:15px 18px;background:rgba(255,255,255,.03);border:1px solid;border-radius:8px}
+.ai-r{border-color:rgba(220,100,80,.22);background:rgba(220,100,80,.05)}
+.ai-y{border-color:rgba(232,192,96,.2);background:rgba(232,192,96,.04)}
+.ai-g{border-color:rgba(100,200,120,.18);background:rgba(100,200,120,.04)}
+.act-p{font-family:'Poppins',sans-serif;font-size:11px;font-weight:700;flex-shrink:0;min-width:28px;margin-top:2px}
+.pr{color:var(--miss-t)}.py{color:var(--warn-t)}.pg{color:var(--add-t)}
+.act-text{font-size:13px;color:var(--muted);line-height:1.72}
+.act-text strong{color:var(--ivory)}
+
+/* ── DIVIDER ── */
+.sdiv{height:1px;background:linear-gradient(90deg,transparent,var(--line),transparent);max-width:1140px;margin:0 auto}
+
+/* ── FOOTER ── */
+.foot{background:var(--n2);border-top:1px solid var(--line);padding:28px 40px;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:12px}
+.foot-t{font-family:'Poppins',sans-serif;font-size:10px;letter-spacing:.14em;text-transform:uppercase;color:var(--dim)}
+
+/* ── MOBILE ── */
+@media(max-width:900px){
+  .nav{padding:0 20px}
+  .nav-links{display:none}
+  .section{padding:52px 20px}
+  .sum-grid{grid-template-columns:1fr}
+  .cfl-grid{grid-template-columns:1fr}
+  .stats{flex-direction:column;border:none}
+  .stat{border-left:none;border-bottom:1px solid var(--line)}
+}
+@media(max-width:600px){
+  .diff-tbl thead{display:none}
+  .dr{display:block;margin-bottom:12px;border-radius:var(--r)}
+  .dr td{display:block;padding:10px 14px}
+  .dr td:first-child,.dr td:last-child{border-radius:0}
+  .hero{padding:64px 20px}
+  .actions-box{padding:28px 20px}
+}
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav class="nav">
+  <a class="logo" href="#top">
+    <span class="lw">WOSOL</span>
+    <span class="ls e">Gap Analysis Report</span>
+    <span class="ls a">تقرير الفجوات</span>
+  </a>
+  <div class="nav-links">
+    <button class="nl" onclick="s('s1')"><span class="e">Website Only</span><span class="a">الموقع فقط</span></button>
+    <button class="nl" onclick="s('s2')"><span class="e">Sheet Only</span><span class="a">الشيت فقط</span></button>
+    <button class="nl" onclick="s('s3')"><span class="e">Contradictions</span><span class="a">التناقضات</span></button>
+    <button class="nl" onclick="s('s4')"><span class="e">Summary</span><span class="a">الملخص</span></button>
+    <button class="nl" onclick="s('s5')"><span class="e">Actions</span><span class="a">الإجراءات</span></button>
+  </div>
+  <div class="nav-r">
+    <button class="lang-btn" id="langBtn" onclick="toggleLang()">AR</button>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section class="hero" id="top">
+  <div class="hero-geo">
+    <svg viewBox="0 0 1200 860" fill="none" preserveAspectRatio="xMidYMid slice">
+      <path d="M600 80L950 430L600 780L250 430Z" stroke="rgba(200,164,93,1)" stroke-width="1"/>
+      <path d="M600 210L820 430L600 650L380 430Z" stroke="rgba(200,164,93,1)" stroke-width="1"/>
+      <path d="M600 320L710 430L600 540L490 430Z" stroke="rgba(200,164,93,1)" stroke-width="1"/>
+      <circle cx="600" cy="430" r="310" stroke="rgba(200,164,93,.8)" stroke-width=".7"/>
+      <circle cx="600" cy="430" r="430" stroke="rgba(200,164,93,.5)" stroke-width=".5"/>
+      <line x1="600" y1="0" x2="600" y2="860" stroke="rgba(200,164,93,.4)" stroke-width=".5"/>
+      <line x1="0" y1="430" x2="1200" y2="430" stroke="rgba(200,164,93,.4)" stroke-width=".5"/>
+    </svg>
+  </div>
+  <div class="hi">
+    <div class="badge">GAP ANALYSIS · CONFIDENTIAL · MAY 2026</div>
+    <h1 class="ht e">Information <strong>Gap Report</strong><br/>Website vs. Official Sheet</h1>
+    <h1 class="ht-ar a">تقرير <strong style="color:var(--gold)">فجوات المعلومات</strong><br/>بين الموقع والشيت الرسمي</h1>
+    <span class="hen e">WOSOL Membership Hub (Vercel) vs. مزايا_العضويات.xlsx</span>
+    <span class="hen a">WOSOL Membership Hub (Vercel) مقابل مزايا_العضويات.xlsx</span>
+    <div class="hdv"></div>
+    <p class="hs e">A comprehensive comparison between the published Vercel membership page and the official benefits file — identifying gaps, missing data, and contradictions that must be resolved before final launch.</p>
+    <p class="hs a">مقارنة تحليلية شاملة بين صفحة العضويات المنشورة على Vercel وبين الملف الرسمي للمزايا — لتحديد الفجوات والتناقضات والإجراءات المطلوبة قبل الإطلاق النهائي.</p>
+    <div class="stats">
+      <div class="stat" onclick="s('s1')"><span class="stat-n sn-a">10</span><span class="stat-l e">Website only — not in sheet</span><span class="stat-l a">في الموقع فقط — غير موجودة في الشيت</span></div>
+      <div class="stat" onclick="s('s2')"><span class="stat-n sn-m">7</span><span class="stat-l e">Sheet only — missing from website</span><span class="stat-l a">في الشيت فقط — غائبة عن الموقع</span></div>
+      <div class="stat" onclick="s('s3')"><span class="stat-n sn-w">4</span><span class="stat-l e">Contradictions between sources</span><span class="stat-l a">تناقضات بين المصدرين</span></div>
+      <div class="stat" onclick="s('s5')"><span class="stat-n sn-c">8</span><span class="stat-l e">Required actions before launch</span><span class="stat-l a">إجراءات مطلوبة قبل الإطلاق</span></div>
+    </div>
+  </div>
+</section>
+
+<div class="sdiv"></div>
+
+<!-- S1: WEBSITE ONLY -->
+<section class="section" id="s1">
+  <div class="wrap">
+    <span class="sec-lbl">01 · Website Only</span>
+    <h2 class="sec-title e">On the website — not documented in the sheet</h2>
+    <h2 class="sec-title-ar a">في الموقع فقط — غير موجودة في الشيت</h2>
+    <p class="sec-sub e">These items appear on the Vercel page but have no equivalent in مزايا_العضويات.xlsx. Confirmation is needed: are these approved decisions or informal additions?</p>
+    <p class="sec-sub a">هذه المعلومات تظهر في صفحة Vercel لكن لا يوجد لها مقابل في الملف الرسمي. يحتاج تأكيد: هل هي قرارات معتمدة أم إضافة غير رسمية؟</p>
+    <div class="gdiv"></div>
+    <div class="legend">
+      <div class="leg"><div class="leg-dot" style="background:var(--add-t)"></div><span class="e">Website only — needs sheet documentation</span><span class="a">في الموقع فقط — يحتاج توثيقاً في الشيت</span></div>
+    </div>
+    <div class="tbl-wrap">
+    <table class="diff-tbl">
+      <thead><tr>
+        <th style="width:22%"><span class="e">Item</span><span class="a">العنصر</span></th>
+        <th style="width:35%"><span class="e">What the website says</span><span class="a">ما يقوله الموقع</span></th>
+        <th style="width:13%"><span class="e">Tiers</span><span class="a">الطبقات</span></th>
+        <th><span class="e">Impact & Question</span><span class="a">الأثر والسؤال المطلوب</span></th>
+      </tr></thead>
+      <tbody>
+
+        <tr class="dr dr-a">
+          <td><div class="cf e">Manager Ratio</div><div class="cf a">نسبة مدير الحياة</div><div class="tag ta e">Website Only</div><div class="tag ta a">الموقع فقط</div></td>
+          <td><div class="cv e">Premier = 1:5 · Black = 1:5 estate-wide · Imperial = 1:1 or 1:2</div><div class="cv a">Premier = 1:5 · Black = 1:5 على مستوى القصر · Imperial = 1:1 أو 1:2</div></td>
+          <td><div class="tbadges"><span class="tp tp-p">P</span><span class="tp tp-b">B</span><span class="tp tp-i">I</span></div></td>
+          <td><div class="cn e">These ratios don't exist in the sheet. If this is a real commitment, they must be added to the official file immediately.</div><div class="cn a">هذه النسب لا وجود لها في الشيت. إذا كانت وعداً حقيقياً، يجب إدراجها في الملف الرسمي فوراً.</div></td>
+        </tr>
+
+        <tr class="dr dr-a">
+          <td><div class="cf e">Proactive Intelligence</div><div class="cf a">Proactive Intelligence</div><div class="tag ta e">Website Only</div><div class="tag ta a">الموقع فقط</div></td>
+          <td><div class="cv e">Explicit proactive service feature listed for all three tiers in the benefits matrix</div><div class="cv a">خدمة استباقية صريحة مُدرجة للثلاثة فئات في مصفوفة المزايا</div></td>
+          <td><div class="tbadges"><span class="tp tp-a">All</span></div></td>
+          <td><div class="cn e">The sheet mentions "dedicated relationship management" but not proactive intelligence explicitly. Is this terminology officially approved?</div><div class="cn a">الشيت يذكر "إدارة علاقات مخصصة" لكن لا يستخدم مصطلح الاستباقية. هل هذا المصطلح معتمد رسمياً؟</div></td>
+        </tr>
+
+        <tr class="dr dr-a">
+          <td><div class="cf e">Client Intelligence Profile</div><div class="cf a">Client Intelligence Profile</div><div class="tag ta e">Website Only</div><div class="tag ta a">الموقع فقط</div></td>
+          <td><div class="cv e">Built from the first session — captures preferences, occasions, key dates</div><div class="cv a">يُبنى من أول جلسة — يجمع التفضيلات، المناسبات، التواريخ</div></td>
+          <td><div class="tbadges"><span class="tp tp-a">All</span></div></td>
+          <td><div class="cn e">Entirely absent from the sheet. This is one of the strongest competitive differentiators — needs formal documentation.</div><div class="cn a">غائب كلياً عن الشيت. من أهم الميزات التنافسية — يحتاج إضافة رسمية للملف.</div></td>
+        </tr>
+
+        <tr class="dr dr-a">
+          <td><div class="cf e">Member-only Experiences</div><div class="cf a">تجارب حصرية للأعضاء</div><div class="tag ta e">Website Only</div><div class="tag ta a">الموقع فقط</div></td>
+          <td><div class="cv e">Listed for all three tiers in the benefits matrix</div><div class="cv a">موجودة للثلاثة فئات في مصفوفة المزايا</div></td>
+          <td><div class="tbadges"><span class="tp tp-a">All</span></div></td>
+          <td><div class="cn e">Not mentioned anywhere in the sheet. Is this an approved promise for all tiers?</div><div class="cn a">غير مذكورة في الشيت نهائياً. هل هي وعد معتمد للثلاثة؟</div></td>
+        </tr>
+
+        <tr class="dr dr-a">
+          <td><div class="cf e">Year in Review</div><div class="cf a">Year in Review</div><div class="tag ta e">Website Only</div><div class="tag ta a">الموقع فقط</div></td>
+          <td><div class="cv e">Annual report showing time and effort saved — offered to all three tiers</div><div class="cv a">تقرير سنوي يُظهر الوقت والجهد الموفّر — للثلاثة فئات</div></td>
+          <td><div class="tbadges"><span class="tp tp-a">All</span></div></td>
+          <td><div class="cn e">Not in the sheet. One of the strongest retention tools — needs formal documentation.</div><div class="cn a">غير موجود في الشيت. من أقوى أدوات الاحتفاظ — يحتاج توثيقاً رسمياً.</div></td>
+        </tr>
+
+        <tr class="dr dr-a">
+          <td><div class="cf e">Estate Dashboard</div><div class="cf a">Estate Dashboard</div><div class="tag ta e">Website Only</div><div class="tag ta a">الموقع فقط</div></td>
+          <td><div class="cv e">Internal dashboard for household team — Black tier only</div><div class="cv a">لوحة داخلية للفريق المنزلي — لـ Black فقط</div></td>
+          <td><div class="tbadges"><span class="tp tp-b">Black</span></div></td>
+          <td><div class="cn e">Not in the sheet. Needs technical confirmation: does the app currently support this, or is it a future promise?</div><div class="cn a">غير موجود في الشيت. يحتاج تأكيداً تقنياً: هل التطبيق يدعم هذا حالياً أم وعد مستقبلي؟</div></td>
+        </tr>
+
+        <tr class="dr dr-a">
+          <td><div class="cf e">Silent Execution</div><div class="cf a">Silent Execution</div><div class="tag ta e">Website Only</div><div class="tag ta a">الموقع فقط</div></td>
+          <td><div class="cv e">Named feature for Imperial — invisible management</div><div class="cv a">ميزة معلنة بالاسم لـ Imperial — تنفيذ لا يُرى</div></td>
+          <td><div class="tbadges"><span class="tp tp-i">Imperial</span></div></td>
+          <td><div class="cn e">The sheet mentions high privacy generally but doesn't use this term. Is "Silent Execution" officially approved terminology?</div><div class="cn a">الشيت يذكر الخصوصية العالية لكن لا يستخدم هذا المصطلح. هل هو مصطلح معتمد رسمياً؟</div></td>
+        </tr>
+
+        <tr class="dr dr-a">
+          <td><div class="cf e">Private Estate OS</div><div class="cf a">Private Estate OS</div><div class="tag ta e">Website Only</div><div class="tag ta a">الموقع فقط</div></td>
+          <td><div class="cv e">Named as "Private Estate Operating System" for Black</div><div class="cv a">مُعلن بالاسم "نظام تشغيل القصر" لـ Black</div></td>
+          <td><div class="tbadges"><span class="tp tp-b">Black</span></div></td>
+          <td><div class="cn e">The sheet describes the function without this branding. Is "Private Estate OS" an approved marketing term or just descriptive?</div><div class="cn a">الشيت يصف الوظيفة بدون هذه التسمية. هل "Private Estate OS" مصطلح تسويقي معتمد؟</div></td>
+        </tr>
+
+        <tr class="dr dr-a">
+          <td><div class="cf e">Per-user Sub-permissions</div><div class="cf a">صلاحيات فرعية per user</div><div class="tag ta e">Website Only</div><div class="tag ta a">الموقع فقط</div></td>
+          <td><div class="cv e">Custom sub-permissions per user within Black membership</div><div class="cv a">صلاحيات مخصصة لكل مستخدم ضمن Black</div></td>
+          <td><div class="tbadges"><span class="tp tp-b">Black</span></div></td>
+          <td><div class="cn e">Not mentioned in the sheet. Needs technical confirmation that the app actually supports this today.</div><div class="cn a">غير مذكور في الشيت. يحتاج تأكيداً تقنياً: هل التطبيق يدعم هذا فعلاً اليوم؟</div></td>
+        </tr>
+
+        <tr class="dr dr-a">
+          <td><div class="cf e">Full KPI Targets</div><div class="cf a">KPIs كاملة</div><div class="tag ta e">Website Only</div><div class="tag ta a">الموقع فقط</div></td>
+          <td><div class="cv e">40%+ Conversion · 88%+ Retention · NPS 90+ · 35%+ Referral · 40%+ Proactive · ↑ CLV</div><div class="cv a">40%+ تحويل · 88%+ احتفاظ · NPS 90+ · 35%+ إحالة · 40%+ استباقية · ↑ CLV</div></td>
+          <td><div class="tbadges"><span class="tp tp-a">Project</span></div></td>
+          <td><div class="cn e">The sheet contains no KPIs at all. Are these officially approved targets or estimates?</div><div class="cn a">الشيت لا يحتوي على أي KPIs. هل هذه الأرقام مستهدفات معتمدة أم تقديرية؟</div></td>
+        </tr>
+
+      </tbody>
+    </table>
+    </div>
+  </div>
+</section>
+
+<div class="sdiv"></div>
+
+<!-- S2: SHEET ONLY -->
+<section class="section section-alt" id="s2">
+  <div class="wrap">
+    <span class="sec-lbl">02 · Sheet Only</span>
+    <h2 class="sec-title e">In the sheet — missing from the website</h2>
+    <h2 class="sec-title-ar a">في الشيت فقط — غائبة عن الموقع</h2>
+    <p class="sec-sub e">These items exist in the official benefits file but are absent from the Vercel page — either forgotten, removed intentionally, or awaiting integration.</p>
+    <p class="sec-sub a">هذه المعلومات موجودة في ملف المزايا الرسمي لكنها غائبة عن صفحة Vercel — إما نُسيت أو حُذفت عن قصد أو في انتظار الإدراج.</p>
+    <div class="gdiv"></div>
+    <div class="legend">
+      <div class="leg"><div class="leg-dot" style="background:var(--miss-t)"></div><span class="e">Sheet only — missing from website</span><span class="a">في الشيت فقط — غائبة عن الموقع</span></div>
+    </div>
+    <div class="tbl-wrap">
+    <table class="diff-tbl">
+      <thead><tr>
+        <th style="width:22%"><span class="e">Item</span><span class="a">العنصر</span></th>
+        <th style="width:38%"><span class="e">What the sheet says</span><span class="a">ما يقوله الشيت</span></th>
+        <th style="width:13%"><span class="e">Tiers</span><span class="a">الطبقات</span></th>
+        <th><span class="e">Impact & Question</span><span class="a">الأثر والسؤال المطلوب</span></th>
+      </tr></thead>
+      <tbody>
+
+        <tr class="dr dr-m">
+          <td><div class="cf e">Privacy Protocol — Black</div><div class="cf a">الخصوصية والبروتوكول لـ Black</div><div class="tag tm e">Sheet Only</div><div class="tag tm a">الشيت فقط</div></td>
+          <td><div class="cv e">Sheet explicitly grants Black: "protocol arrangements / high-privacy support and media sensitivity"</div><div class="cv a">الشيت يُعطي Black صراحةً: "ترتيبات تراعي البروتوكول / دعم عالي الخصوصية وحساسية إعلامية"</div></td>
+          <td><div class="tbadges"><span class="tp tp-b">Black</span></div></td>
+          <td><div class="cn e">The website benefits matrix shows this only for Imperial. Black's explicit high-privacy level is invisible on the site.</div><div class="cn a">مصفوفة الموقع تُظهر هذا لـ Imperial فقط. مستوى الخصوصية العالي لـ Black غير ظاهر في الموقع.</div></td>
+        </tr>
+
+        <tr class="dr dr-m">
+          <td><div class="cf e">Business Concierge Access</div><div class="cf a">كونسيرج الأعمال</div><div class="tag tm e">Sheet Only</div><div class="tag tm a">الشيت فقط</div></td>
+          <td><div class="cv e">Both Imperial and Black: "access to travel, lifestyle, and business concierge services"</div><div class="cv a">Imperial وBlack: "وصول إلى خدمات السفر ونمط الحياة وكونسيرج الأعمال"</div></td>
+          <td><div class="tbadges"><span class="tp tp-b">Black</span><span class="tp tp-i">Imperial</span></div></td>
+          <td><div class="cn e">Not mentioned anywhere on the website as a distinct feature. If this is real, it should be visible.</div><div class="cn a">الموقع لا يذكر كونسيرج الأعمال نهائياً كميزة مستقلة. إذا كانت موجودة، يجب إظهارها.</div></td>
+        </tr>
+
+        <tr class="dr dr-m">
+          <td><div class="cf e">Logistics Differentiation per Tier</div><div class="cf a">تفريق اللوجستيات بين الفئات</div><div class="tag tm e">Sheet Only</div><div class="tag tm a">الشيت فقط</div></td>
+          <td><div class="cv e">Premier = basic logistics · Imperial = secure logistics + executive movements · Black = group movements & companions</div><div class="cv a">Premier = لوجستي أساسي · Imperial = لوجستي آمن + تحركات تنفيذية · Black = تحركات جماعية ومرافقون</div></td>
+          <td><div class="tbadges"><span class="tp tp-p">P</span><span class="tp tp-b">B</span><span class="tp tp-i">I</span></div></td>
+          <td><div class="cn e">The website only mentions movement coordination for Black. Premier and Imperial's logistics differentiation is invisible — erodes the tier hierarchy value.</div><div class="cn a">الموقع يذكر التنقلات لـ Black فقط. تمييز Premier وImperial مفقود — يضعف الهرم القيمي.</div></td>
+        </tr>
+
+        <tr class="dr dr-m">
+          <td><div class="cf e">Events & Dining per Tier</div><div class="cf a">تفريق الفعاليات بين الفئات</div><div class="tag tm e">Sheet Only</div><div class="tag tm a">الشيت فقط</div></td>
+          <td><div class="cv e">Premier = premium reservations · Imperial = exclusive high-privacy access · Black = full estate-level planning</div><div class="cv a">Premier = حجوزات راقية · Imperial = وصول خاص عالي الخصوصية · Black = تخطيط على مستوى المنزل</div></td>
+          <td><div class="tbadges"><span class="tp tp-p">P</span><span class="tp tp-b">B</span><span class="tp tp-i">I</span></div></td>
+          <td><div class="cn e">The website generalises this for all tiers. The sheet's differentiation clearly shows the value ladder — should be reflected in the website.</div><div class="cn a">الموقع يعمّمها للثلاثة بدون تمييز. الشيت يُظهر التسلسل القيمي بوضوح — يجب أن ينعكس في الموقع.</div></td>
+        </tr>
+
+        <tr class="dr dr-m">
+          <td><div class="cf e">Support Level Differentiation</div><div class="cf a">تفريق مستوى الدعم</div><div class="tag tm e">Sheet Only</div><div class="tag tm a">الشيت فقط</div></td>
+          <td><div class="cv e">Premier = premium 24/7 · Imperial = executive-grade 24/7 · Black = integrated continuity for high-volume needs</div><div class="cv a">Premier = دعم راقٍ 24/7 · Imperial = دعم تنفيذي راقٍ 24/7 · Black = استمرارية متكاملة للحجم العالي</div></td>
+          <td><div class="tbadges"><span class="tp tp-p">P</span><span class="tp tp-b">B</span><span class="tp tp-i">I</span></div></td>
+          <td><div class="cn e">The website shows "Premium 24/7 support" for all tiers equally. Black's unique characteristic — continuity not on-demand — is lost.</div><div class="cn a">الموقع يوحّد "Premium 24/7" للكل. ميزة Black الفريدة — الاستمرارية لا الطلب الآني — مفقودة.</div></td>
+        </tr>
+
+        <tr class="dr dr-m">
+          <td><div class="cf e">Relationship Management as a Dimension</div><div class="cf a">إدارة العلاقات كمحور مستقل</div><div class="tag tm e">Sheet Only</div><div class="tag tm a">الشيت فقط</div></td>
+          <td><div class="cv e">Premier = dedicated · Imperial = executive-level · Black = unified estate management</div><div class="cv a">Premier = مخصصة · Imperial = تنفيذية · Black = موحدة على مستوى القصر</div></td>
+          <td><div class="tbadges"><span class="tp tp-p">P</span><span class="tp tp-b">B</span><span class="tp tp-i">I</span></div></td>
+          <td><div class="cn e">Not a standalone dimension in the website. This differentiation clearly demonstrates the tier hierarchy value to clients.</div><div class="cn a">الموقع لا يذكره كبُعد مستقل. هذا التفريق يُوضح القيمة التسلسلية للفئات بشكل احترافي.</div></td>
+        </tr>
+
+        <tr class="dr dr-m">
+          <td><div class="cf e">Accommodation Type — Black</div><div class="cf a">نوع الإقامة لـ Black</div><div class="tag tm e">Sheet Only</div><div class="tag tm a">الشيت فقط</div></td>
+          <td><div class="cv e">Sheet distinguishes: Premier & Imperial = luxury hotels & villas / Black = "palace or estate hospitality support" — fundamentally different</div><div class="cv a">الشيت يُميّز: Premier وImperial = فنادق وفلل فاخرة / Black = "دعم ضيافة القصر أو المنزل" — مختلف جوهرياً</div></td>
+          <td><div class="tbadges"><span class="tp tp-b">Black</span></div></td>
+          <td><div class="cn e">The website shows "Travel & Stay Planning" for all tiers identically. Black's palace/estate focus is a unique value proposition that's invisible.</div><div class="cn a">الموقع يضع "Travel & Stay Planning" للكل بنفس الصياغة. تركيز Black على القصر والمنزل ميزة فريدة غائبة.</div></td>
+        </tr>
+
+      </tbody>
+    </table>
+    </div>
+  </div>
+</section>
+
+<div class="sdiv"></div>
+
+<!-- S3: CONTRADICTIONS -->
+<section class="section" id="s3">
+  <div class="wrap">
+    <span class="sec-lbl">03 · Contradictions</span>
+    <h2 class="sec-title e">Contradictions — information conflicts between sources</h2>
+    <h2 class="sec-title-ar a">تناقضات — معلومة مختلفة بين المصدرين</h2>
+    <p class="sec-sub e">These points don't just differ — they directly contradict. A clear management decision is required before any public launch.</p>
+    <p class="sec-sub a">هذه النقاط لا تغيب فحسب — بل تتعارض بشكل صريح. تحتاج قراراً واضحاً من الإدارة قبل أي إطلاق.</p>
+    <div class="gdiv"></div>
+    <div class="cfl-grid">
+
+      <div class="cfl-card">
+        <span class="cfl-num">01</span>
+        <div class="cfl-title e">Zero Digital Footprint — For whom exactly?</div>
+        <div class="cfl-title-ar a">Zero Digital Footprint — لمن تحديداً؟</div>
+        <div class="cfl-row"><span class="cfl-lbl">Sheet</span><div class="cfl-val e">Black explicitly has: "high-privacy support and media sensitivity"</div><div class="cfl-val a">Black عنده صراحةً: "دعم عالي الخصوصية وحساسية إعلامية"</div></div>
+        <div class="cfl-row"><span class="cfl-lbl e">Website Matrix</span><span class="cfl-lbl a">مصفوفة الموقع</span><div class="cfl-val e">Zero Digital Footprint → Imperial only. Black not mentioned.</div><div class="cfl-val a">Zero Digital Footprint → Imperial فقط. Black غير مذكور.</div></div>
+        <div class="cfl-row"><span class="cfl-lbl e">Website Philosophy (different section)</span><span class="cfl-lbl a">فلسفة الموقع (قسم آخر)</span><div class="cfl-val e">"Zero digital footprint policy for <strong style="color:var(--ivory)">Black AND Imperial members</strong>" — contradicts its own matrix</div><div class="cfl-val a">"Zero digital footprint policy for <strong style="color:var(--ivory)">Black AND Imperial members</strong>" — تناقض داخلي في الموقع نفسه</div></div>
+        <span class="cfl-act e">⚠ Decision needed: Does Black have Zero Footprint or not?</span>
+        <span class="cfl-act a">⚠ قرار مطلوب: هل Black عنده Zero Footprint أم لا؟</span>
+      </div>
+
+      <div class="cfl-card">
+        <span class="cfl-num">02</span>
+        <div class="cfl-title e">Hotels & Villas — same for all tiers?</div>
+        <div class="cfl-title-ar a">الفنادق والفلل — نفس المزية لكل الفئات؟</div>
+        <div class="cfl-row"><span class="cfl-lbl">Sheet</span><div class="cfl-val e">Premier & Imperial = "luxury hotels & villas" / Black = "palace or estate hospitality support" — clearly different</div><div class="cfl-val a">Premier وImperial = "فنادق وفلل فاخرة" / Black = "دعم ضيافة القصر أو المنزل" — تمييز واضح</div></div>
+        <div class="cfl-row"><span class="cfl-lbl e">Website</span><span class="cfl-lbl a">الموقع</span><div class="cfl-val e">"Travel & Stay Planning" shown as identical (✦) for all three tiers — no differentiation</div><div class="cfl-val a">"Travel & Stay Planning" لكل الفئات بنفس العلامة ✦ بدون تمييز</div></div>
+        <span class="cfl-act e">⚠ Unify the language or differentiate by tier</span>
+        <span class="cfl-act a">⚠ توحيد الصياغة أو التفريق بين الفئات</span>
+      </div>
+
+      <div class="cfl-card">
+        <span class="cfl-num">03</span>
+        <div class="cfl-title e">Privacy & Protocol — Premier</div>
+        <div class="cfl-title-ar a">خصوصية وبروتوكول Premier</div>
+        <div class="cfl-row"><span class="cfl-lbl">Sheet</span><div class="cfl-val e">Premier has a dash "—" in the privacy/protocol field — explicitly absent</div><div class="cfl-val a">Premier = شرطة "—" في حقل الخصوصية والبروتوكول — غائبة صراحةً</div></div>
+        <div class="cfl-row"><span class="cfl-lbl e">Website</span><span class="cfl-lbl a">الموقع</span><div class="cfl-val e">Both sources agree — Premier does not receive this feature</div><div class="cfl-val a">المصدران متسقان — Premier لا يحصل على هذه الميزة</div></div>
+        <span class="cfl-act ok-badge e">✓ Consistent — no action needed</span>
+        <span class="cfl-act ok-badge a">✓ متسق — لا يحتاج تغيير</span>
+      </div>
+
+      <div class="cfl-card">
+        <span class="cfl-num">04</span>
+        <div class="cfl-title e">Black support — quantity or continuity?</div>
+        <div class="cfl-title-ar a">دعم Black — كمّي أم استمرارية؟</div>
+        <div class="cfl-row"><span class="cfl-lbl">Sheet</span><div class="cfl-val e">Black = "integrated continuity for high-volume service needs" — a qualitatively different description</div><div class="cfl-val a">Black = "استمرارية متكاملة لاحتياجات الخدمة ذات الحجم العالي" — وصف نوعي مختلف</div></div>
+        <div class="cfl-row"><span class="cfl-lbl e">Website</span><span class="cfl-lbl a">الموقع</span><div class="cfl-val e">Black receives the same "Premium 24/7 support" badge as Premier — no distinction shown</div><div class="cfl-val a">Black يحصل على نفس علامة "Premium 24/7" كـ Premier — لا تمييز</div></div>
+        <span class="cfl-act e">⚠ Black deserves a distinct support description</span>
+        <span class="cfl-act a">⚠ Black يستحق وصفاً مختلفاً يعكس طبيعته</span>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<div class="sdiv"></div>
+
+<!-- S4: SUMMARY -->
+<section class="section section-alt" id="s4">
+  <div class="wrap">
+    <span class="sec-lbl">04 · Summary</span>
+    <h2 class="sec-title e">Complete gap summary</h2>
+    <h2 class="sec-title-ar a">ملخص الفجوات الكاملة</h2>
+    <div class="gdiv"></div>
+    <div class="sum-grid">
+      <div class="sum-card sc-a">
+        <div class="sc-head" style="color:var(--add-t)"><span class="sc-n">10</span><span class="e">Website only — not documented in sheet</span><span class="a">في الموقع فقط — غير موثّقة في الشيت</span></div>
+        <ul class="sum-list la">
+          <li><span class="e">Manager ratios (1:5 / 1:1–1:2)</span><span class="a">نسب مدير الحياة (1:5 / 1:1-1:2)</span></li>
+          <li><span class="e">Proactive Intelligence as an explicit feature</span><span class="a">Proactive Intelligence كميزة صريحة</span></li>
+          <li><span class="e">Client Intelligence Profile</span><span class="a">Client Intelligence Profile</span></li>
+          <li><span class="e">Member-only Exclusive Experiences</span><span class="a">تجارب حصرية للأعضاء فقط</span></li>
+          <li><span class="e">Year in Review — annual report</span><span class="a">Year in Review — تقرير سنوي</span></li>
+          <li><span class="e">Estate Dashboard for Black</span><span class="a">Estate Dashboard لـ Black</span></li>
+          <li><span class="e">Silent Execution as approved term</span><span class="a">Silent Execution كمصطلح معتمد</span></li>
+          <li><span class="e">Private Estate OS as official name</span><span class="a">Private Estate OS كاسم رسمي</span></li>
+          <li><span class="e">Per-user sub-permissions in Black</span><span class="a">صلاحيات فرعية per user في Black</span></li>
+          <li><span class="e">Full KPIs (40%, 88%, NPS 90+…)</span><span class="a">KPIs كاملة (40%، 88%، NPS 90+…)</span></li>
+        </ul>
+      </div>
+      <div class="sum-card sc-m">
+        <div class="sc-head" style="color:var(--miss-t)"><span class="sc-n">7</span><span class="e">Sheet only — missing from website</span><span class="a">في الشيت فقط — غير موجودة في الموقع</span></div>
+        <ul class="sum-list lm">
+          <li><span class="e">Privacy & protocol for Black (explicit in sheet)</span><span class="a">الخصوصية والبروتوكول لـ Black (صريح في الشيت)</span></li>
+          <li><span class="e">Business concierge for Black & Imperial</span><span class="a">كونسيرج الأعمال لـ Black وImperial</span></li>
+          <li><span class="e">Logistics differentiation per tier</span><span class="a">تفريق اللوجستيات بين الثلاثة فئات</span></li>
+          <li><span class="e">Events & dining differentiation per tier</span><span class="a">تفريق الفعاليات بين الثلاثة فئات</span></li>
+          <li><span class="e">Support level differentiation per tier</span><span class="a">تفريق مستوى الدعم لكل فئة</span></li>
+          <li><span class="e">Relationship management as a standalone dimension</span><span class="a">إدارة العلاقات كمحور مستقل لكل فئة</span></li>
+          <li><span class="e">Black accommodation type (palace, not hotel)</span><span class="a">نوع إقامة Black (قصر لا فندق)</span></li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="sdiv"></div>
+
+<!-- S5: ACTIONS -->
+<section class="section" id="s5">
+  <div class="wrap">
+    <span class="sec-lbl">05 · Required Actions</span>
+    <h2 class="sec-title e">Required actions before final launch</h2>
+    <h2 class="sec-title-ar a">الإجراءات المطلوبة قبل الإطلاق النهائي</h2>
+    <p class="sec-sub e">Ordered by priority — red blocks launch, yellow affects quality, green is an improvement.</p>
+    <p class="sec-sub a">مرتبة حسب الأولوية — الأحمر يمنع الإطلاق، الأصفر يؤثر على الجودة، الأخضر تحسين.</p>
+    <div class="gdiv"></div>
+    <div class="actions-box">
+      <div class="act-title e">Management Decisions & Actions</div>
+      <div class="act-title-ar a">قرارات وإجراءات الإدارة</div>
+      <div class="act-list">
+
+        <div class="act-item ai-r">
+          <span class="act-p pr">P1</span>
+          <div class="act-text e"><strong>Resolve the Zero Digital Footprint conflict for Black.</strong> The website contradicts itself: the philosophy section says "Black AND Imperial," the matrix shows Imperial only. This must be resolved before launch.</div>
+          <div class="act-text a"><strong>تحديد موقف واضح من Zero Digital Footprint لـ Black.</strong> الموقع متناقض مع نفسه — الفلسفة تقول "Black وImperial"، المصفوفة تقول Imperial فقط. يحتاج قراراً فورياً قبل الإطلاق.</div>
+        </div>
+
+        <div class="act-item ai-r">
+          <span class="act-p pr">P2</span>
+          <div class="act-text e"><strong>Officially confirm the manager ratios (1:5 / 1:1).</strong> These are among the most impactful data points for client trust and subscription decisions. If real, document them in the sheet immediately.</div>
+          <div class="act-text a"><strong>تأكيد نسب مدير الحياة (1:5 / 1:1) رسمياً.</strong> هي من أكثر المعلومات تأثيراً على ثقة العميل وقرار الاشتراك. إذا كانت وعداً حقيقياً، توثيقها في الشيت فوراً.</div>
+        </div>
+
+        <div class="act-item ai-r">
+          <span class="act-p pr">P3</span>
+          <div class="act-text e"><strong>Confirm Estate Dashboard and per-user sub-permissions technically.</strong> If these are a future promise rather than a current capability, the website language must be updated accordingly.</div>
+          <div class="act-text a"><strong>تأكيد وجود Estate Dashboard وصلاحيات فرعية تقنياً.</strong> إذا كانت وعداً مستقبلياً لا حالياً، يجب تغيير الصياغة في الموقع.</div>
+        </div>
+
+        <div class="act-item ai-y">
+          <span class="act-p py">P4</span>
+          <div class="act-text e"><strong>Add business concierge to the website.</strong> It exists in the sheet for Black and Imperial. It's a valuable feature that's missing from the site without explanation.</div>
+          <div class="act-text a"><strong>إضافة كونسيرج الأعمال للموقع.</strong> موجود في الشيت لـ Black وImperial. هو ميزة قيمة غائبة عن الموقع بدون سبب واضح.</div>
+        </div>
+
+        <div class="act-item ai-y">
+          <span class="act-p py">P5</span>
+          <div class="act-text e"><strong>Differentiate Black's support description.</strong> "Integrated continuity" from the sheet is far more accurate and distinctive than the generic "Premium 24/7" shown on the website.</div>
+          <div class="act-text a"><strong>تمييز وصف دعم Black.</strong> "استمرارية متكاملة" من الشيت أدق وأكثر تمييزاً من "Premium 24/7" العام المعروض في الموقع.</div>
+        </div>
+
+        <div class="act-item ai-y">
+          <span class="act-p py">P6</span>
+          <div class="act-text e"><strong>Officially approve and document the published KPIs.</strong> The numbers online (88%, NPS 90+) need a formal source. Are they approved targets or estimates?</div>
+          <div class="act-text a"><strong>اعتماد KPIs المنشورة في وثيقة رسمية.</strong> الأرقام المنشورة (88%، NPS 90+) تحتاج مصدراً رسمياً. هل هي مستهدفات معتمدة أم تقديرية؟</div>
+        </div>
+
+        <div class="act-item ai-g">
+          <span class="act-p pg">P7</span>
+          <div class="act-text e"><strong>Add Client Intelligence Profile and Year in Review to the sheet.</strong> Two of the strongest competitive differentiators — documenting them in the official file ensures internal consistency.</div>
+          <div class="act-text a"><strong>إضافة Client Intelligence Profile وYear in Review للشيت.</strong> من أقوى الميزات التنافسية — توثيقها في الملف الرسمي يُعزز الاتساق الداخلي.</div>
+        </div>
+
+        <div class="act-item ai-g">
+          <span class="act-p pg">P8</span>
+          <div class="act-text e"><strong>Establish a single source of truth.</strong> The sheet and website currently contradict each other at multiple points. Recommend: make the sheet the master reference, then update the website from it.</div>
+          <div class="act-text a"><strong>توحيد مصدر الحقيقة — ملف واحد مرجعي.</strong> الشيت والموقع يتعارضان في نقاط عدة. يُنصح بجعل الشيت المصدر الأساسي ثم تحديث الموقع منه.</div>
+        </div>
+
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="sdiv"></div>
+
+<!-- FOOTER -->
+<footer class="foot">
+  <span class="foot-t e">WOSOL Concierge · Gap Analysis Report · Confidential · May 2026</span>
+  <span class="foot-t a">WOSOL Concierge · تقرير الفجوات · سري · مايو 2026</span>
+  <span class="foot-t">info@wosolconcierge.com</span>
+</footer>
+
+<script>
+'use strict';
+// ── LANG TOGGLE ──
+let lang = localStorage.getItem('wosol_gap_lang') || 'en';
+const root = document.documentElement;
+const btn = document.getElementById('langBtn');
+
+function applyLang(l) {
+  root.setAttribute('data-lang', l);
+  root.setAttribute('lang', l);
+  root.setAttribute('dir', l === 'ar' ? 'rtl' : 'ltr');
+  btn.textContent = l === 'en' ? 'AR' : 'EN';
+  lang = l;
+  localStorage.setItem('wosol_gap_lang', l);
+}
+function toggleLang() { applyLang(lang === 'en' ? 'ar' : 'en'); }
+applyLang(lang);
+
+// ── SMOOTH SCROLL ──
+function s(id) {
+  const el = document.getElementById(id);
+  if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+}
+
+// ── REVEAL ──
+const obs = new IntersectionObserver(entries => {
+  entries.forEach(e => {
+    if (e.isIntersecting) {
+      e.target.style.opacity = '1';
+      e.target.style.transform = 'translateY(0)';
+      obs.unobserve(e.target);
+    }
+  });
+}, { threshold: 0.07 });
+
+document.querySelectorAll('.dr, .cfl-card, .act-item, .sum-card').forEach((el, i) => {
+  el.style.opacity = '0';
+  el.style.transform = 'translateY(14px)';
+  el.style.transition = `opacity .5s ease ${(i % 8) * 0.06}s, transform .5s ease ${(i % 8) * 0.06}s`;
+  obs.observe(el);
+});
+</script>
+</body>
+</html>
